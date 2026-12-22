@@ -110,6 +110,7 @@ Contents
    :caption: Project Links
 
    GitHub <https://github.com/python/mypy>
+   Project wiki <https://github.com/python/mypy/wiki>
    Website <https://mypy-lang.org/>
 
 Indices and tables
