@@ -197,6 +197,15 @@ Classes
    audited = AuditedBankAccount("Bob", 300)
    transfer(audited, account, 100)  # type checks!
 
+   # BankAccount describes an instance. Use type[BankAccount] for the
+   # class itself or a subclass.
+   # The older spelling is Type[BankAccount] from typing.
+   def open_account(cls: type[BankAccount], name: str) -> BankAccount:
+       return cls(name, 0)
+
+   new_account = open_account(AuditedBankAccount, "Carol")
+   # open_account(account, "Carol")  # Error: expected a class object
+
    # You can use the ClassVar annotation to declare a class variable
    class Car:
        seats: ClassVar[int] = 4
