@@ -180,6 +180,19 @@ Passing :option:`-v <mypy -v>` will show you the files and associated module
 names that mypy will check.
 
 
+If mypy reports ``No parent module -- cannot perform relative import``
+or ``Relative import climbs too many namespaces``, compare
+the module name shown by ``mypy -v`` with the package layout. For example,
+``from .. import utils`` in ``app/tools/report.py`` imports ``app.utils``
+when the module is named ``app.tools.report``. If mypy sees only
+``tools.report``, there is no parent package above ``tools``.
+
+For regular packages, check for missing ``__init__.py`` files in both
+``app`` and ``app/tools``. For namespace packages, run
+``mypy --explicit-package-bases app`` from the directory containing
+``app``, as described above. If the module name is already correct,
+check the number of leading dots in the import.
+
 How mypy handles imports
 ************************
 
