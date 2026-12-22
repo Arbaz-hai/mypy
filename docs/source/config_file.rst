@@ -437,6 +437,20 @@ Platform configuration
 
     This option may only be set in the global section (``[mypy]``).
 
+    To check directories targeting different Python versions, run mypy
+    separately for each target. For example, from the repository root:
+
+    .. code-block:: console
+
+        $ mypy --python-version 3.11 service/
+        $ mypy --python-version 3.13 tools/
+
+    By default, each run also checks imported source modules using that
+    run's target version. This lets you check shared source code against
+    both versions. If the projects have different installed
+    dependencies, run mypy in each project's environment or specify its
+    interpreter with :option:`--python-executable <mypy --python-executable>`.
+
 .. confval:: platform
 
     :type: string
