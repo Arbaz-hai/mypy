@@ -261,6 +261,40 @@ effect at runtime:
        def inc(self, x):   # Override, dynamically typed
            return 'hello'  # Incompatible with 'Base', but no mypy error
 
+Overriding an overloaded method
+-------------------------------
+
+An override replaces the entire method, including its overloads. Mypy
+checks that callers can still use every call pattern supported by the
+base class. For example, a single signature accepting and returning
+``int | str`` would lose the guarantee that an integer input produces
+an integer result. Repeat the overloads to preserve that relationship:
+
+.. code-block:: python
+
+   from typing import overload
+
+   class Base:
+       @overload
+       def double(self, x: int) -> int: ...
+       @overload
+       def double(self, x: str) -> str: ...
+       def double(self, x: int | str) -> int | str:
+           return x * 2
+
+   class Derived(Base):
+       @overload
+       def double(self, x: int) -> int: ...
+       @overload
+       def double(self, x: str) -> str: ...
+       def double(self, x: int | str) -> int | str:
+           print(x)
+           return super().double(x)
+
+   reveal_type(Derived().double(2))  # Revealed type is "int"
+
+If the subclass inherits the method unchanged, it also inherits the overloads.
+
 Abstract base classes and multiple inheritance
 **********************************************
 
