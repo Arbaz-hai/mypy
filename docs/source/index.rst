@@ -97,6 +97,7 @@ Contents
    :caption: Miscellaneous
 
    common_issues
+   glossary
    supported_python_features
    error_codes
    error_code_list
