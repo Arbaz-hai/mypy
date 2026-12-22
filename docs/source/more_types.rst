@@ -115,8 +115,15 @@ implicitly casting from ``UserId`` where ``int`` is expected. Examples:
 
 :py:class:`~typing.NewType` accepts exactly two arguments. The first argument must be a string literal
 containing the name of the new type and must equal the name of the variable to which the new
-type is assigned. The second argument must be a properly subclassable class, i.e.,
-not a type construct like a :ref:`union type <union-types>`, etc.
+type is assigned. For the second argument, mypy needs a base type it can
+treat as a superclass, such as ``int``. A :ref:`union type <union-types>`
+or ``Any`` cannot serve as that base.
+
+If mypy reports ``must be subclassable (got "Any")`` for an imported class,
+use :ref:`reveal_type() <reveal-type>` on the imported name. For example,
+ignoring a missing import can make the name have type ``Any`` even when it
+refers to a class at runtime. Check that mypy can find the package and
+its type information (see :ref:`fix-missing-imports`).
 
 The callable returned by :py:class:`~typing.NewType` accepts only one argument; this is equivalent to
 supporting only one constructor accepting an instance of the base class (see above).
