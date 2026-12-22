@@ -511,6 +511,26 @@ understand how mypy handles a particular piece of code. Example:
 
    reveal_type((1, 'hello'))  # Revealed type is "tuple[builtins.int, builtins.str]"
 
+The output uses some shorthand that you won't see in annotations.
+For example, the question mark in ``Literal[42]?`` means that mypy
+remembers the literal value and can use it when the context requires
+it. In other contexts it can infer the wider type:
+
+.. code-block:: python
+
+   from typing import Final, Literal
+
+   answer: Final = 42
+   exact: Literal[42] = 42
+   reveal_type(answer)   # Revealed type is "Literal[42]?"
+   reveal_type([answer])  # Revealed type is "list[int]"
+   reveal_type([exact])   # Revealed type is "list[Literal[42]]"
+
+A type displayed as ``def (int) -> str`` describes a callable taking an
+integer and returning a string. The exact display can vary by version.
+Older versions also used a trailing ``*`` for inferred types and a numeric
+suffix on type variables to distinguish variables with the same name.
+
 You can also use ``reveal_locals()`` at any line in a file
 to see the types of all local variables at once. Example:
 
