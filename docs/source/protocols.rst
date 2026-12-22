@@ -169,12 +169,21 @@ abstract:
    ExplicitSubclass()  # error: Cannot instantiate abstract class 'ExplicitSubclass'
                        # with abstract attributes 'attr' and 'method'
 
-Similarly, explicitly assigning to a protocol instance can be a way to ask the
-type checker to verify that your class implements a protocol:
+For a class that does not inherit from the protocol, an assignment can
+check structural compatibility without constructing an instance:
 
 .. code-block:: python
 
-   _proto: SomeProto = cast(ExplicitSubclass, None)
+   class Candidate:
+       attr: int
+
+   def check(candidate: Candidate) -> None:
+       value: SomeProto = candidate  # Error: Candidate is missing "method"
+
+Mypy checks the function body even if you never call it. For an explicit
+subclass like ``ExplicitSubclass`` above, the assignment would succeed even
+if the class were abstract. Instantiating the class checks that it implements
+all abstract members.
 
 Invariance of protocol attributes
 *********************************
