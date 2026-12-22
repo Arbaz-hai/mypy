@@ -369,6 +369,47 @@ class, including an abstract method defined in an abstract base class.
 You can implement an abstract property using either a normal
 property or an instance variable.
 
+Descriptors
+***********
+
+A descriptor can return different types when accessed through the class
+and through an instance. Use overloads of ``__get__`` to distinguish these
+cases. The value parameter of ``__set__`` determines what you can assign
+through an instance.
+
+.. code-block:: python
+
+   from __future__ import annotations
+   from typing import overload
+
+   class Celsius:
+       @overload
+       def __get__(self, obj: None, owner: type[Sensor]) -> Celsius: ...
+       @overload
+       def __get__(self, obj: Sensor, owner: type[Sensor]) -> float: ...
+       def __get__(self, obj: Sensor | None, owner: type[Sensor]) -> Celsius | float:
+           if obj is None:
+               return self
+           return obj._temperature
+
+       def __set__(self, obj: Sensor, value: float | str) -> None:
+           obj._temperature = float(value)
+
+   class Sensor:
+       def __init__(self) -> None:
+           self._temperature = 0.0
+
+       temperature = Celsius()
+
+   sensor = Sensor()
+   sensor.temperature = "21.5"
+   reveal_type(sensor.temperature)  # Revealed type is "float"
+   reveal_type(Sensor.temperature)  # The descriptor itself (Celsius)
+   sensor.temperature = None  # Error: incompatible assignment
+
+Here the descriptor is shared by all sensors. Storing the converted
+value on ``obj`` keeps each sensor's reading separate.
+
 Slots
 *****
 
